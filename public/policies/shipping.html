@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping policy — Jassera</title>
+<meta name="description" content="Jassera — handcrafted statement jewellery, traditional pieces with a modern touch, and easy everyday jewellery. Shipped across India.">
+<meta name="theme-color" content="#5B2C83">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="wrap"><article class="prose">
+<h1>Shipping policy</h1>
+<p class="muted">Last updated: December 2026</p>
+<h2>Where we ship</h2>
+<p>We ship across India through trusted courier partners. Share your pincode when you order on WhatsApp and we'll confirm delivery time before you pay.</p>
+<h2>Shipping charges</h2>
+<p id="ship-rule">Shipping is free on orders above ₹999. Orders below that have a flat shipping charge of ₹79. We confirm the final amount on WhatsApp before you pay.</p>
+<h2>When your order ships</h2>
+<p>We pack and hand over orders to the courier within 1–2 working days. Most orders reach metro cities in 3–5 days and other places in 5–8 days. Remote areas can take longer.</p>
+<h2>Tracking</h2>
+<p>Once your order ships, we'll send you the tracking number on WhatsApp.</p>
+<h2>Failed deliveries</h2>
+<p>If the courier can't deliver after repeated attempts, the parcel comes back to us. We'll reship once you confirm your address (shipping may be charged again) or refund the product value.</p>
+<h2>Questions</h2>
+<p>Write to us on WhatsApp or at the email on our <a href="/policies/contact.html">contact page</a> with your order number.</p>
+</article></main>
+<script>
+J.config().then(c => {
+  const s = c.shipping, el = document.getElementById("ship-rule");
+  const first = !s.flatFee ? "Shipping is free on all orders."
+    : `Shipping is free on orders above ${J.rupees(s.freeAbove)}. Orders below that have a flat shipping charge of ${J.rupees(s.flatFee)}.`;
+  el.textContent = first + " We confirm the final amount on WhatsApp before you pay.";
+});
+</script>
+<div data-footer></div>
+</body>
+</html>

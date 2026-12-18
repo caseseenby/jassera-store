@@ -1,0 +1,31 @@
+{
+  "brand": "Jassera",
+  "tagline": "Jewellery & accessories",
+  "currency": "INR",
+  "shipping": {
+    "flatFee": 79,
+    "freeAbove": 999,
+    "codEnabled": false,
+    "codFee": 49,
+    "codMaxOrder": 3000,
+    "packageWeightGrams": 150,
+    "packageCm": {
+      "length": 15,
+      "breadth": 12,
+      "height": 5
+    }
+  },
+  "contact": {
+    "email": "jassicafernandes2829@gmail.com",
+    "phone": "+91 81042 28581",
+    "whatsapp": "918104228581",
+    "instagram": "jassera_28",
+    "hours": "10 am to 11 pm"
+  },
+  "legalName": "Jassica Fernandes, trading as Jassera",
+  "ordering": {
+    "mode": "whatsapp",
+    "payment": "UPI",
+    "codEnabled": false
+  }
+}

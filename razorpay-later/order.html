@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your order — Jassera</title>
+<meta name="description" content="Jassera — handcrafted statement jewellery, traditional pieces with a modern touch, and waterproof anti-tarnish daily wear. Shipped across India.">
+<meta name="theme-color" content="#5B2C83">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="wrap"><div id="order" class="prose" style="margin:0 auto"><p class="muted">Loading your order…</p></div></main>
+<div data-footer></div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const root = document.getElementById("order");
+  const res = await fetch(`/api/order?id=${encodeURIComponent(q.get("id"))}&t=${encodeURIComponent(q.get("t"))}`);
+  if (!res.ok) { root.innerHTML = `<h1>We couldn't find that order</h1><p>Check the link in your confirmation email, or message us on WhatsApp with your order number.</p>`; return; }
+  const o = await res.json();
+  const ok = ["paid", "confirmed", "shipped", "delivered"].includes(o.status);
+  const heading = ok ? `Thank you, ${J.esc(o.name.split(" ")[0])}` : o.status === "pending" ? "Payment not completed" : "Order " + o.status;
+  const line = ok
+    ? (o.method === "cod" ? "Your order is confirmed. Please keep " + J.rupees(o.total) + " ready to pay on delivery." : "Your payment was successful and your order is confirmed.")
+      + " We'll pack it within 1–2 working days and send you tracking details."
+    : o.status === "pending" ? "We haven't received your payment yet. If money was deducted, the order will be confirmed automatically within a few minutes." : "";
+  root.innerHTML = `<h1>${heading}</h1><p>${line}</p>
+    <div class="panel"><p style="margin:0 0 .75rem"><strong>Order ${J.esc(o.id)}</strong></p>
+    <table class="totals">${o.items.map(i => `<tr><td>${J.esc(i.name)} × ${i.qty}</td><td>${J.rupees(i.price * i.qty)}</td></tr>`).join("")}
+      <tr><td>Shipping</td><td>${o.shipping ? J.rupees(o.shipping) : "Free"}</td></tr>
+      ${o.cod_fee ? `<tr><td>Cash on delivery fee</td><td>${J.rupees(o.cod_fee)}</td></tr>` : ""}
+      <tr class="total"><td>Total</td><td>${J.rupees(o.total)}</td></tr></table>
+    <p class="muted" style="margin:.75rem 0 0">Delivering to ${J.esc(o.city)} ${J.esc(o.pincode)}${o.awb ? ` · Tracking number ${J.esc(o.awb)} (${J.esc(o.courier || "")})` : ""}</p></div>
+    <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="/shop.html">Continue shopping</a></p>`;
+  if (o.status === "pending") setTimeout(() => location.reload(), 8000);
+})();
+</script>
+</body>
+</html>

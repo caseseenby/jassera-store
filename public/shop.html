@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Jassera</title>
+<meta name="description" content="Jassera — handcrafted statement jewellery, traditional pieces with a modern touch, and easy everyday jewellery. Shipped across India.">
+<meta name="theme-color" content="#5B2C83">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="wrap section">
+  <h1 id="shop-title">Shop all</h1>
+  <p class="muted" id="shop-line">Every piece, newest first.</p>
+  <div class="filters" role="group" aria-label="Filter by collection" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<div data-footer></div>
+<script>
+(async () => {
+  const list = await J.products();
+  const params = new URLSearchParams(location.search);
+  let active = params.get("c") || "all";
+  const filters = document.getElementById("filters");
+  const opts = [["all", "All"], ...Object.entries(J.CATEGORIES).map(([k, c]) => [k, c.name])];
+  function render() {
+    filters.innerHTML = opts.map(([k, n]) => `<button class="chip" data-c="${k}" aria-pressed="${k === active}">${n}</button>`).join("");
+    const cat = J.CATEGORIES[active];
+    document.getElementById("shop-title").textContent = cat ? cat.name : "Shop all";
+    document.getElementById("shop-line").textContent = cat ? cat.line : "Every piece, newest first.";
+    const shown = list.filter(p => active === "all" || p.category === active)
+      .sort((a, b) => (b.stock > 0) - (a.stock > 0));
+    document.getElementById("grid").innerHTML = shown.length ? shown.map(J.cardHTML).join("")
+      : `<p class="muted">Nothing in this collection yet. <a href="/shop.html">See everything else</a>.</p>`;
+  }
+  filters.addEventListener("click", e => {
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    active = b.dataset.c;
+    history.replaceState(null, "", active === "all" ? "/shop.html" : "/shop.html?c=" + active);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

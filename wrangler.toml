@@ -1,0 +1,14 @@
+name = "jassera"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Admin page storage (optional). The shop works without it, reading public/data/*.json.
+# To switch the admin page on: create a KV namespace in Cloudflare (Storage & Databases > KV),
+# uncomment the three lines below with its id, and add the ADMIN_PASSWORD secret.
+# [[kv_namespaces]]
+# binding = "STORE"
+# id = "PASTE_KV_ID_HERE"

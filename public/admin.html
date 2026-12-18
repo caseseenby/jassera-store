@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5B2C83">
+<title>Jassera admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  body { background: var(--pearl); }
+  .bar { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: .75rem; }
+  .bar .logo { font-size: 1.35rem; }
+  .bar nav { display: flex; gap: 1rem; align-items: center; font-size: var(--step--1); }
+  .bar nav a, .bar nav button { color: var(--kohl-soft); }
+  .tabs { display: flex; gap: .5rem; margin: 1.25rem 0; }
+  main.wrap { padding-bottom: 6rem; }
+  .row { display: grid; grid-template-columns: 56px 1fr auto; gap: .85rem; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-s); padding: .6rem .75rem; }
+  .row + .row { margin-top: .5rem; }
+  .row .arch { width: 56px; }
+  .row h3 { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; margin: 0 0 .1rem; }
+  .row .meta { font-size: var(--step--1); color: var(--kohl-soft); }
+  .row .meta .out { color: var(--danger); font-weight: 600; }
+  .row .acts { display: flex; gap: .25rem; align-items: center; }
+  .icon-btn { width: 40px; height: 40px; border: 1px solid var(--line); background: var(--white); border-radius: var(--radius-s); cursor: pointer; font-size: 1rem; }
+  .icon-btn:disabled { opacity: .35; }
+  .head-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .head-row h1 { margin: 0; font-size: var(--step-3); }
+  .field { margin-bottom: 1rem; }
+  .field small { display: block; color: var(--kohl-soft); font-size: var(--step--1); margin-top: .3rem; }
+  textarea { min-height: 110px; resize: vertical; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem; }
+  @media (max-width: 480px) { .three { grid-template-columns: 1fr 1fr; } .three > :last-child { grid-column: 1 / -1; } }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .6rem; }
+  .photo { position: relative; }
+  .photo .arch { border: 2px solid transparent; }
+  .photo.main .arch { border-color: var(--peacock); }
+  .photo .tag { position: absolute; top: .3rem; left: 50%; transform: translateX(-50%); background: var(--peacock); color: #fff; font-size: .68rem; padding: .1rem .45rem; border-radius: 1rem; }
+  .photo .pacts { display: flex; justify-content: center; gap: .25rem; margin-top: .3rem; }
+  .photo .pacts button { font-size: .72rem; padding: .3rem .45rem; border: 1px solid var(--line); background: var(--white); border-radius: var(--radius-s); cursor: pointer; }
+  .add-photo { aspect-ratio: 4 / 5; border: 2px dashed var(--line); border-radius: 999px 999px var(--radius-s) var(--radius-s); display: grid; place-items: center; text-align: center; font-size: var(--step--1); color: var(--peacock); cursor: pointer; background: var(--white); padding: .5rem; }
+  .add-photo input { display: none; }
+  .savebar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: .75rem var(--gutter); display: flex; gap: .75rem; justify-content: flex-end; z-index: 30; }
+  .savebar .btn { min-width: 140px; }
+  .danger { color: var(--danger); border-color: var(--danger); }
+  .danger:hover { background: #F6E3E2; }
+  .status { font-size: var(--step--1); color: var(--kohl-soft); margin-right: auto; align-self: center; }
+  .empty-list { text-align: center; padding: 3rem 1rem; color: var(--kohl-soft); }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: 56px 1fr; }
+    .row .acts { grid-column: 1 / -1; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: .5rem; }
+    .savebar { flex-wrap: wrap; }
+    .savebar .status { flex-basis: 100%; margin: 0 0 .25rem; }
+    .savebar .btn { flex: 1; min-width: 0; }
+  }
+  .savebar .status:empty { display: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <span class="logo">Jassera <span class="muted" style="font-family:var(--font-body);font-size:.8rem">admin</span></span>
+  <nav id="nav" hidden><a href="/" target="_blank" rel="noopener">View shop</a><button class="link-btn" id="logout">Log out</button></nav>
+</div></header>
+
+<main class="wrap">
+  <!-- Login -->
+  <section id="v-login" hidden>
+    <form id="login-form" class="panel" style="max-width:420px;margin:3rem auto 0">
+      <h1 style="font-size:var(--step-2)">Log in</h1>
+      <label for="pw">Admin password</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <p class="field-error" id="login-err" role="alert"></p>
+      <button class="btn btn-block" style="margin-top:.75rem">Log in</button>
+    </form>
+  </section>
+
+  <!-- Product list -->
+  <section id="v-list" hidden>
+    <div class="tabs" role="tablist">
+      <button class="chip" aria-pressed="true" data-tab="list">Products</button>
+      <button class="chip" aria-pressed="false" data-tab="settings">Shop settings</button>
+    </div>
+    <div class="head-row">
+      <h1>Products</h1>
+      <button class="btn" id="add-product">Add product</button>
+    </div>
+    <div class="filters" id="cat-filter"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- Product editor -->
+  <section id="v-edit" hidden>
+    <p style="margin:1.25rem 0 .5rem"><button class="link-btn" data-back>Back to products</button></p>
+    <h1 id="edit-title" style="font-size:var(--step-3)">New product</h1>
+    <form id="edit-form" novalidate>
+      <div class="panel">
+        <div class="field"><label for="f-name">Product name</label><input type="text" id="f-name" required maxlength="120" placeholder="e.g. Pink tulip pearl studs"></div>
+        <div class="field"><label for="f-category">Collection</label>
+          <select id="f-category"><option value="traditional">Traditional</option><option value="statement">Statement</option><option value="daily">Daily wear</option></select></div>
+        <div class="three">
+          <div class="field"><label for="f-price">Price (₹)</label><input type="text" inputmode="numeric" id="f-price" required></div>
+          <div class="field"><label for="f-mrp">Original price (₹)</label><input type="text" inputmode="numeric" id="f-mrp"><small>Optional. Shown crossed out.</small></div>
+          <div class="field"><label for="f-stock">In stock</label><input type="text" inputmode="numeric" id="f-stock"><small>0 shows "Sold out".</small></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:1rem">
+        <h2 style="font-size:var(--step-1)">Photos</h2>
+        <p class="muted" style="font-size:var(--step--1)">The first photo is the main one shown in the shop. Photos are cropped to a 4:5 portrait and made smaller automatically.</p>
+        <div class="photos" id="photos"></div>
+        <p class="field-error" id="photo-err" role="alert"></p>
+      </div>
+
+      <div class="panel" style="margin-top:1rem">
+        <div class="field"><label for="f-description">Description</label><textarea id="f-description" maxlength="2000"></textarea></div>
+        <div class="field"><label for="f-details">Details</label><textarea id="f-details" placeholder="One per line, e.g.&#10;Alloy, gold plated&#10;Push-back closure&#10;1 pair"></textarea><small>One detail per line.</small></div>
+        <div class="field"><label for="f-styling">How to style it</label><textarea id="f-styling" style="min-height:70px" maxlength="600"></textarea><small>Optional.</small></div>
+        <div class="field" style="margin:0"><label for="f-care">How to care for it</label><textarea id="f-care" placeholder="One per line"></textarea><small>One per line. Optional.</small></div>
+      </div>
+      <p style="margin-top:1.5rem"><button type="button" class="btn btn-ghost danger" id="delete-product">Delete this product</button></p>
+    </form>
+  </section>
+
+  <!-- Settings -->
+  <section id="v-settings" hidden>
+    <div class="tabs" role="tablist">
+      <button class="chip" aria-pressed="false" data-tab="list">Products</button>
+      <button class="chip" aria-pressed="true" data-tab="settings">Shop settings</button>
+    </div>
+    <h1 style="font-size:var(--step-3)">Shop settings</h1>
+    <form id="settings-form" novalidate>
+      <div class="panel">
+        <h2 style="font-size:var(--step-1)">Shipping</h2>
+        <div class="two">
+          <div class="field"><label for="s-fee">Shipping charge (₹)</label><input type="text" inputmode="numeric" id="s-fee"><small>Enter 0 for free shipping on everything.</small></div>
+          <div class="field"><label for="s-free">Free shipping above (₹)</label><input type="text" inputmode="numeric" id="s-free"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:1rem">
+        <h2 style="font-size:var(--step-1)">Contact</h2>
+        <div class="field"><label for="s-wa">WhatsApp number for orders</label><input type="tel" id="s-wa" inputmode="numeric"><small>With country code and no spaces, e.g. 918104228581.</small></div>
+        <div class="field"><label for="s-phone">Phone shown on the site</label><input type="text" id="s-phone"></div>
+        <div class="field"><label for="s-email">Email</label><input type="email" id="s-email"></div>
+        <div class="two">
+          <div class="field"><label for="s-ig">Instagram</label><input type="text" id="s-ig" placeholder="jassera_28"></div>
+          <div class="field"><label for="s-hours">Hours</label><input type="text" id="s-hours" placeholder="10 am to 11 pm"></div>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <span class="status" id="save-status"></span>
+  <button class="btn btn-ghost" id="cancel-btn" type="button">Cancel</button>
+  <button class="btn" id="save-btn" type="button">Save</button>
+</div>
+
+<script src="/assets/js/app.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const CATS = { traditional: "Traditional", statement: "Statement", daily: "Daily wear" };
+  let catalog = null;       // { products, config }
+  let editing = null;       // product being edited (a copy)
+  let editingIndex = -1;    // -1 = new
+  let view = "login";
+  let catFilter = "all";
+  let busy = false;
+
+  // ---------- API ----------
+  async function api(path, opts = {}) {
+    const res = await fetch("/api/admin/" + path, {
+      credentials: "same-origin",
+      ...opts,
+      headers: { "x-jassera-admin": "1", ...(opts.body && !(opts.body instanceof Blob) ? { "content-type": "application/json" } : {}), ...(opts.headers || {}) },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && path !== "login") { show("login"); throw new Error(data.error || "Please log in again."); }
+    if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+    return data;
+  }
+  async function loadCatalog() {
+    catalog = await api("catalog");
+    $("nav").hidden = false;
+    show("list");
+  }
+  async function saveCatalog(msg) {
+    const r = await api("catalog", { method: "PUT", body: JSON.stringify({ products: catalog.products, config: catalog.config }) });
+    J.toast(msg || "Saved. It's live on the shop now.");
+    return r;
+  }
+
+  // ---------- views ----------
+  function show(v) {
+    view = v;
+    ["login", "list", "edit", "settings"].forEach(n => $("v-" + n).hidden = n !== v);
+    $("savebar").hidden = !(v === "edit" || v === "settings");
+    $("save-status").textContent = "";
+    if (v === "list") renderList();
+    if (v === "settings") fillSettings();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-tab]");
+    if (t) show(t.dataset.tab);
+    if (e.target.closest("[data-back]")) confirmLeave() && show("list");
+  });
+
+  // ---------- login ----------
+  $("login-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("login-err").textContent = "";
+    const btn = e.target.querySelector("button"); btn.disabled = true;
+    try {
+      await api("login", { method: "POST", body: JSON.stringify({ password: $("pw").value }) });
+      $("pw").value = "";
+      await loadCatalog();
+    } catch (err) { $("login-err").textContent = err.message; }
+    btn.disabled = false;
+  });
+  $("logout").addEventListener("click", async () => {
+    try { await api("logout", { method: "POST" }); } catch {}
+    $("nav").hidden = true; catalog = null; show("login");
+  });
+
+  // ---------- product list ----------
+  function renderList() {
+    const all = catalog.products;
+    $("cat-filter").innerHTML = [["all", `All (${all.length})`], ...Object.entries(CATS).map(([k, n]) => [k, `${n} (${all.filter(p => p.category === k).length})`])]
+      .map(([k, n]) => `<button class="chip" data-cat="${k}" aria-pressed="${k === catFilter}">${n}</button>`).join("");
+    const shown = all.map((p, i) => ({ p, i })).filter(x => catFilter === "all" || x.p.category === catFilter);
+    $("list").innerHTML = shown.length ? shown.map(({ p, i }, n) => `
+      <div class="row">
+        ${J.archHTML({ ...p, stock: 1 })}
+        <div><h3>${J.esc(p.name)}</h3>
+          <div class="meta">${J.rupees(p.price)} · ${CATS[p.category]} · ${p.stock > 0 ? p.stock + " in stock" : '<span class="out">Sold out</span>'}${p.images && p.images.length ? "" : " · no photo"}</div></div>
+        <div class="acts">
+          ${catFilter === "all" ? `<button class="icon-btn" data-move="${i}" data-dir="-1" aria-label="Move ${J.esc(p.name)} up" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button class="icon-btn" data-move="${i}" data-dir="1" aria-label="Move ${J.esc(p.name)} down" ${i === all.length - 1 ? "disabled" : ""}>↓</button>` : ""}
+          <button class="btn btn-ghost" style="min-height:40px;padding:.5rem .9rem" data-edit="${i}">Edit</button>
+        </div>
+      </div>`).join("")
+      : `<div class="empty-list">No products here yet. Tap <strong>Add product</strong> to list one.</div>`;
+  }
+  $("cat-filter").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { catFilter = b.dataset.cat; renderList(); } });
+  $("list").addEventListener("click", async e => {
+    const ed = e.target.closest("[data-edit]");
+    if (ed) return openEditor(Number(ed.dataset.edit));
+    const mv = e.target.closest("[data-move]");
+    if (mv && !busy) {
+      const i = Number(mv.dataset.move), j = i + Number(mv.dataset.dir);
+      const list = catalog.products;
+      if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]];
+      renderList();
+      busy = true;
+      try { await saveCatalog("Order saved."); } catch (err) { J.toast(err.message); [list[i], list[j]] = [list[j], list[i]]; renderList(); }
+      busy = false;
+    }
+  });
+  $("add-product").addEventListener("click", () => openEditor(-1));
+
+  // ---------- editor ----------
+  const lines = s => s.split("\n").map(x => x.trim()).filter(Boolean);
+  let dirty = false;
+  function confirmLeave() { return !dirty || confirm("You have unsaved changes. Leave without saving?"); }
+
+  function openEditor(index) {
+    editingIndex = index;
+    const p = index >= 0 ? catalog.products[index] : { name: "", category: catFilter !== "all" ? catFilter : "daily", price: "", mrp: "", stock: 10, images: [], description: "", details: ["1 pair"], care: [], styling: "" };
+    editing = JSON.parse(JSON.stringify(p));
+    $("edit-title").textContent = index >= 0 ? "Edit product" : "New product";
+    $("f-name").value = editing.name;
+    $("f-category").value = editing.category;
+    $("f-price").value = editing.price || "";
+    $("f-mrp").value = editing.mrp && editing.mrp > editing.price ? editing.mrp : "";
+    $("f-stock").value = editing.stock ?? 0;
+    $("f-description").value = editing.description || "";
+    $("f-details").value = (editing.details || []).join("\n");
+    $("f-styling").value = editing.styling || "";
+    $("f-care").value = (editing.care || []).join("\n");
+    $("delete-product").hidden = index < 0;
+    $("photo-err").textContent = "";
+    clearErrors();
+    renderPhotos();
+    dirty = false;
+    show("edit");
+  }
+  $("edit-form").addEventListener("input", e => { dirty = true; clearFieldError(e.target); });
+
+  function renderPhotos() {
+    const ims = editing.images || [];
+    $("photos").innerHTML = ims.map((im, i) => `
+      <div class="photo ${i === 0 ? "main" : ""}">
+        <div class="arch"><img src="${J.esc(J.imgThumb(im))}" alt="Photo ${i + 1}"></div>
+        ${i === 0 ? '<span class="tag">Main</span>' : ""}
+        <div class="pacts">
+          ${i > 0 ? `<button type="button" data-main="${i}">Make main</button>` : ""}
+          <button type="button" data-remove="${i}" aria-label="Remove photo ${i + 1}">Remove</button>
+        </div>
+      </div>`).join("") + (ims.length < 8 ? `
+      <label class="add-photo"><span>+ Add photos<br><small class="muted">from gallery or camera</small></span>
+        <input type="file" accept="image/*" multiple id="photo-input"></label>` : "");
+  }
+  $("photos").addEventListener("click", e => {
+    const m = e.target.closest("[data-main]"), r = e.target.closest("[data-remove]");
+    if (m) { const i = Number(m.dataset.main); const [x] = editing.images.splice(i, 1); editing.images.unshift(x); dirty = true; renderPhotos(); }
+    if (r) { editing.images.splice(Number(r.dataset.remove), 1); dirty = true; renderPhotos(); }
+  });
+  $("photos").addEventListener("change", async e => {
+    if (e.target.id !== "photo-input") return;
+    const files = [...e.target.files].slice(0, 8 - editing.images.length);
+    $("photo-err").textContent = "";
+    for (const [n, file] of files.entries()) {
+      $("save-status").textContent = `Uploading photo ${n + 1} of ${files.length}…`;
+      $("save-btn").disabled = true;
+      try {
+        const { full, thumb } = await processPhoto(file);
+        const [a, b] = await Promise.all([
+          api("image", { method: "POST", body: full, headers: { "content-type": full.type } }),
+          api("image", { method: "POST", body: thumb, headers: { "content-type": thumb.type } }),
+        ]);
+        editing.images.push({ src: a.url, thumb: b.url });
+        dirty = true;
+        renderPhotos();
+      } catch (err) {
+        $("photo-err").textContent = `Couldn't add ${file.name || "that photo"}: ${err.message}`;
+      }
+    }
+    $("save-btn").disabled = false;
+    $("save-status").textContent = files.length ? "Photos added. Tap Save to publish." : "";
+  });
+
+  // Crop to 4:5 portrait and shrink in the browser, so uploads are fast on mobile data.
+  async function loadImage(file) {
+    if (window.createImageBitmap) {
+      try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch {}
+    }
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = () => rej(new Error("this file isn't a photo the browser can open"));
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  function toBlob(canvas, quality) {
+    return new Promise(res => canvas.toBlob(b => {
+      if (b && b.type === "image/webp") return res(b);
+      canvas.toBlob(j => res(j), "image/jpeg", Math.min(.88, quality + .08)); // Safari can't make WebP
+    }, "image/webp", quality));
+  }
+  async function render(src, w, h, q) {
+    const sw = src.width, sh = src.height;
+    let cw = sw, ch = Math.round(sw * 5 / 4);
+    if (ch > sh) { ch = sh; cw = Math.round(sh * 4 / 5); }
+    const sx = Math.round((sw - cw) / 2), sy = Math.round((sh - ch) / 2);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(src, sx, sy, cw, ch, 0, 0, w, h);
+    return toBlob(c, q);
+  }
+  async function processPhoto(file) {
+    const img = await loadImage(file);
+    return { full: await render(img, 1000, 1250, .8), thumb: await render(img, 480, 600, .72) };
+  }
+
+  // ---------- validation + save ----------
+  function clearErrors() {
+    document.querySelectorAll(".field-error.inline").forEach(e => e.remove());
+    document.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
+  }
+  function clearFieldError(el) {
+    if (!el || !el.hasAttribute || !el.hasAttribute("aria-invalid")) return;
+    el.removeAttribute("aria-invalid");
+    const n = el.nextElementSibling;
+    if (n && n.classList.contains("inline")) n.remove();
+  }
+  function fieldError(id, msg) {
+    const el = $(id); el.setAttribute("aria-invalid", "true");
+    const d = document.createElement("div"); d.className = "field-error inline"; d.textContent = msg;
+    el.insertAdjacentElement("afterend", d);
+  }
+  const num = v => { const n = Number(String(v).replace(/[^\d.]/g, "")); return isFinite(n) ? Math.round(n) : NaN; };
+  function slugify(s) {
+    return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "product";
+  }
+
+  async function saveProduct() {
+    clearErrors();
+    const name = $("f-name").value.trim();
+    const price = num($("f-price").value), mrpRaw = $("f-mrp").value.trim(), mrp = mrpRaw ? num(mrpRaw) : price;
+    const stock = $("f-stock").value.trim() === "" ? 0 : num($("f-stock").value);
+    let bad = null;
+    if (!name) { fieldError("f-name", "Enter a product name."); bad = bad || "f-name"; }
+    if (!(price > 0)) { fieldError("f-price", "Enter a price, e.g. 199."); bad = bad || "f-price"; }
+    if (mrpRaw && !(mrp >= price)) { fieldError("f-mrp", "Original price should be more than the price, or left empty."); bad = bad || "f-mrp"; }
+    if (!(stock >= 0)) { fieldError("f-stock", "Enter a number, or 0 for sold out."); bad = bad || "f-stock"; }
+    if (bad) { $(bad).focus(); return; }
+
+    const p = {
+      ...editing, name, category: $("f-category").value, price, mrp: mrp || price, stock,
+      description: $("f-description").value.trim(), details: lines($("f-details").value),
+      styling: $("f-styling").value.trim(), care: lines($("f-care").value),
+    };
+    if (editingIndex < 0) {
+      const taken = new Set(catalog.products.map(x => x.id));
+      let id = slugify(name), n = 2;
+      while (taken.has(id)) id = slugify(name) + "-" + n++;
+      p.id = id;
+    }
+    const before = JSON.stringify(catalog.products);
+    if (editingIndex < 0) catalog.products.unshift(p); else catalog.products[editingIndex] = p;
+    $("save-btn").disabled = true; $("save-status").textContent = "Saving…";
+    try {
+      await saveCatalog(editingIndex < 0 ? "Product added. It's live on the shop now." : "Saved. It's live on the shop now.");
+      dirty = false;
+      show("list");
+    } catch (err) {
+      catalog.products = JSON.parse(before);
+      $("save-status").textContent = err.message;
+    }
+    $("save-btn").disabled = false;
+  }
+
+  $("delete-product").addEventListener("click", async () => {
+    const p = catalog.products[editingIndex];
+    if (!confirm(`Delete "${p.name}" from the shop? This can't be undone.`)) return;
+    const before = catalog.products.slice();
+    catalog.products.splice(editingIndex, 1);
+    try { await saveCatalog("Product deleted."); dirty = false; show("list"); }
+    catch (err) { catalog.products = before; J.toast(err.message); }
+  });
+
+  // ---------- settings ----------
+  function fillSettings() {
+    const c = catalog.config, s = c.shipping, k = c.contact;
+    $("s-fee").value = s.flatFee; $("s-free").value = s.freeAbove;
+    $("s-wa").value = k.whatsapp || ""; $("s-phone").value = k.phone || ""; $("s-email").value = k.email || "";
+    $("s-ig").value = k.instagram || ""; $("s-hours").value = k.hours || "";
+    clearErrors(); dirty = false;
+  }
+  $("settings-form").addEventListener("input", e => { dirty = true; clearFieldError(e.target); });
+  async function saveSettings() {
+    clearErrors();
+    const fee = num($("s-fee").value || 0), free = num($("s-free").value || 0);
+    const wa = $("s-wa").value.replace(/\D/g, "");
+    let bad = null;
+    if (!(fee >= 0)) { fieldError("s-fee", "Enter a number, or 0."); bad = bad || "s-fee"; }
+    if (!(free >= 0)) { fieldError("s-free", "Enter a number."); bad = bad || "s-free"; }
+    if (!/^\d{11,13}$/.test(wa)) { fieldError("s-wa", "Use the country code, e.g. 918104228581."); bad = bad || "s-wa"; }
+    if (bad) { $(bad).focus(); return; }
+    const before = JSON.stringify(catalog.config);
+    const c = catalog.config;
+    c.shipping = { ...c.shipping, flatFee: fee, freeAbove: free };
+    c.contact = { ...c.contact, whatsapp: wa, phone: $("s-phone").value.trim(), email: $("s-email").value.trim(), instagram: $("s-ig").value.trim().replace(/^@/, ""), hours: $("s-hours").value.trim() };
+    $("save-btn").disabled = true; $("save-status").textContent = "Saving…";
+    try { await saveCatalog("Settings saved. They're live on the shop now."); dirty = false; $("save-status").textContent = ""; }
+    catch (err) { catalog.config = JSON.parse(before); $("save-status").textContent = err.message; }
+    $("save-btn").disabled = false;
+  }
+
+  $("save-btn").addEventListener("click", () => view === "edit" ? saveProduct() : saveSettings());
+  $("cancel-btn").addEventListener("click", () => { if (confirmLeave()) { dirty = false; show("list"); } });
+  window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---------- start ----------
+  loadCatalog().catch(() => show("login"));
+})();
+</script>
+</body>
+</html>

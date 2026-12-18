@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jassera</title>
+<meta name="description" content="Jassera — handcrafted statement jewellery, traditional pieces with a modern touch, and easy everyday jewellery. Shipped across India.">
+<meta name="theme-color" content="#5B2C83">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="wrap"><div id="pdp" class="pdp"></div>
+  <section class="section" style="padding-top:0"><div class="section-head"><h2>You may also like</h2></div><div class="grid" id="related"></div></section>
+</main>
+<div data-footer></div>
+<script>
+(async () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const p = await J.product(id);
+  const root = document.getElementById("pdp");
+  if (!p) {
+    root.innerHTML = `<div class="empty" style="grid-column:1/-1"><h1>We couldn't find that piece</h1><p class="muted">It may have been removed.</p><a class="btn" href="/shop.html">Browse the shop</a></div>`;
+    return;
+  }
+  document.title = p.name + " — Jassera";
+  const soldOut = p.stock <= 0;
+  const imgs = (p.images || []).map(J.imgSrc);
+  root.innerHTML = `
+    <div>
+      <div id="main-img">${J.archHTML(p, "", true)}</div>
+      ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((src, i) => `<button data-i="${i}" aria-current="${i === 0}" aria-label="Photo ${i + 1}"><img src="${J.esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+    </div>
+    <div>
+      <p class="muted" style="margin:0 0 .5rem"><a href="/shop.html?c=${p.category}">${J.CATEGORIES[p.category].name}</a></p>
+      <h1>${J.esc(p.name)}</h1>
+      ${J.priceHTML(p)}
+      <p class="tax-note">Inclusive of all taxes</p>
+      <p>${J.esc(p.description)}</p>
+      ${!soldOut && p.stock <= 5 ? `<p class="stock-low">Only ${p.stock} left</p>` : ""}
+      ${soldOut ? `<p class="stock-low">Sold out. Message us on WhatsApp to be told when it's back.</p>` : `
+      <div class="qty" aria-label="Quantity"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>
+      <div class="buy-row">
+        <button class="btn btn-ghost" id="add">Add to cart</button>
+        <button class="btn" id="buy">Order on WhatsApp</button>
+      </div>`}
+      ${p.styling ? `<h3>How to style it</h3><p class="muted">${J.esc(p.styling)}</p>` : ""}
+      <h3>Details</h3>
+      <ul class="details-list">${(p.details || []).map(d => `<li>${J.esc(d)}</li>`).join("")}</ul>
+      ${p.care && p.care.length ? `<h3>How to care for it</h3><ul class="details-list">${p.care.map(d => `<li>${J.esc(d)}</li>`).join("")}</ul>` : ""}
+    </div>`;
+  const qtyEl = document.getElementById("qty");
+  const qty = () => Math.max(1, Math.min(parseInt(qtyEl.value) || 1, Math.min(10, p.stock)));
+  root.addEventListener("click", e => {
+    const q = e.target.closest("[data-q]");
+    if (q) qtyEl.value = Math.max(1, Math.min(qty() + Number(q.dataset.q), Math.min(10, p.stock)));
+    const t = e.target.closest(".thumbs button");
+    if (t) {
+      const i = Number(t.dataset.i);
+      document.querySelector("#main-img img").src = imgs[i];
+      document.querySelectorAll(".thumbs button").forEach(b => b.setAttribute("aria-current", b === t));
+    }
+  });
+  if (!soldOut) {
+    document.getElementById("add").onclick = () => { J.addToCart(p.id, qty()); J.toast("Added to cart", { href: "/cart.html", text: "View cart" }); };
+    const cfg = await J.config();
+    document.getElementById("buy").onclick = () => {
+      location.href = J.whatsappOrderLink([{ id: p.id, qty: qty(), product: p }], cfg);
+    };
+  }
+  const rel = (await J.products()).filter(x => x.id !== p.id && x.category === p.category && x.stock > 0).slice(0, 4);
+  document.getElementById("related").innerHTML = rel.map(J.cardHTML).join("");
+  if (!rel.length) document.getElementById("related").closest("section").remove();
+})();
+</script>
+</body>
+</html>

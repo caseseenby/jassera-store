@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jassera — Jewellery &amp; Accessories</title>
+<meta name="description" content="Jassera — handcrafted statement jewellery, traditional pieces with a modern touch, and easy everyday jewellery. Shipped across India.">
+<meta name="theme-color" content="#5B2C83">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main>
+  <section class="hero"><div class="wrap">
+    <h1 class="hero-name">Jassera</h1>
+    <p class="hero-line">Handcrafted jewellery for weddings, for statements, and for every single day.</p>
+    <div class="collections" id="collections"></div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <div class="promises">
+      <div><strong>Lightweight pieces</strong><span>Comfortable to wear all day</span></div>
+      <div><strong>Free shipping</strong><span id="free-ship-line">On orders above ₹999</span></div>
+      <div><strong>Order on WhatsApp</strong><span>Ask anything, then pay by UPI</span></div>
+      <div><strong>Packed with care</strong><span>Shipped across India</span></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><h2>New in</h2><a href="/shop.html">See all</a></div>
+    <div class="grid" id="new-in"></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><h2>Daily wear</h2><a href="/shop.html?c=daily">See all daily wear</a></div>
+    <div class="grid" id="daily"></div>
+  </div></section>
+</main>
+<div data-footer></div>
+<script>
+(async () => {
+  const [list, cfg] = await Promise.all([J.products(), J.config()]);
+  document.getElementById("free-ship-line").textContent = cfg.shipping.flatFee ? "On orders above " + J.rupees(cfg.shipping.freeAbove) : "On every order";
+  document.getElementById("collections").innerHTML = Object.entries(J.CATEGORIES).map(([key, c]) => {
+    const sample = list.find(p => p.category === key) || { name: c.name, category: key, stock: 1 };
+    return `<a class="collection" href="/shop.html?c=${key}">${J.archHTML({ ...sample, stock: 1 })}
+      <div><h2>${c.name}</h2><p>${c.line}</p></div></a>`;
+  }).join("");
+  const inStock = list.filter(p => p.stock > 0);
+  document.getElementById("new-in").innerHTML = inStock.slice(0, 4).map(J.cardHTML).join("");
+  const daily = inStock.filter(p => p.category === "daily").slice(0, 4);
+  if (daily.length) document.getElementById("daily").innerHTML = daily.map(J.cardHTML).join("");
+  else document.getElementById("daily").closest("section").remove();
+})();
+</script>
+</body>
+</html>

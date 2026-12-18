@@ -1,0 +1,98 @@
+[
+  {
+    "id": "noor-kundan-jhumka",
+    "name": "Noor kundan jhumka",
+    "category": "traditional",
+    "price": 849,
+    "mrp": 1199,
+    "stock": 12,
+    "weightGrams": 40,
+    "images": [],
+    "description": "Gold-tone jhumkas with kundan stones and a row of tiny pearl drops. Light enough to wear through a full wedding day.",
+    "details": ["Kundan stones, faux pearls", "Gold-tone brass", "Push-back closure", "Length 5.5 cm"]
+  },
+  {
+    "id": "meher-choker-set",
+    "name": "Meher choker set",
+    "category": "traditional",
+    "price": 1899,
+    "mrp": 2499,
+    "stock": 5,
+    "weightGrams": 120,
+    "images": [],
+    "description": "A broad choker with green meenakari work and matching studs. Adjustable dori at the back.",
+    "details": ["Meenakari enamel", "Includes matching earrings", "Adjustable dori", "Comes in a gift box"]
+  },
+  {
+    "id": "zoya-statement-hoops",
+    "name": "Zoya statement hoops",
+    "category": "statement",
+    "price": 699,
+    "mrp": 899,
+    "stock": 20,
+    "weightGrams": 30,
+    "images": [],
+    "description": "Chunky textured hoops that carry a plain kurta or a black dress on their own.",
+    "details": ["Hammered finish", "Gold-tone", "Diameter 4 cm"]
+  },
+  {
+    "id": "aira-layered-necklace",
+    "name": "Aira layered necklace",
+    "category": "statement",
+    "price": 1299,
+    "mrp": 1699,
+    "stock": 8,
+    "weightGrams": 60,
+    "images": [],
+    "description": "Three chains of different lengths joined at one clasp, so they never tangle.",
+    "details": ["Three layers, one clasp", "Lengths 40 / 45 / 50 cm", "Lobster clasp"]
+  },
+  {
+    "id": "sana-everyday-studs",
+    "name": "Sana everyday studs",
+    "category": "daily",
+    "price": 399,
+    "mrp": 549,
+    "stock": 40,
+    "weightGrams": 10,
+    "images": [],
+    "description": "Small gold studs you can shower, sleep and gym in. They will not turn your ears green.",
+    "details": ["Waterproof", "Anti-tarnish 18k gold PVD on stainless steel", "Hypoallergenic"]
+  },
+  {
+    "id": "rida-chain-bracelet",
+    "name": "Rida chain bracelet",
+    "category": "daily",
+    "price": 549,
+    "mrp": 749,
+    "stock": 25,
+    "weightGrams": 15,
+    "images": [],
+    "description": "A fine paperclip chain bracelet with an extender, made for wearing every day.",
+    "details": ["Waterproof", "Anti-tarnish", "Adjustable 16 to 19 cm"]
+  },
+  {
+    "id": "inaya-pendant-chain",
+    "name": "Inaya pendant chain",
+    "category": "daily",
+    "price": 649,
+    "mrp": 899,
+    "stock": 18,
+    "weightGrams": 15,
+    "images": [],
+    "description": "A tiny teardrop pendant on a 45 cm chain. Looks the same after six months as on day one.",
+    "details": ["Waterproof", "Anti-tarnish stainless steel", "Chain 45 cm + 5 cm extender"]
+  },
+  {
+    "id": "rania-oxidised-cuff",
+    "name": "Rania oxidised cuff",
+    "category": "statement",
+    "price": 599,
+    "mrp": 799,
+    "stock": 0,
+    "weightGrams": 45,
+    "images": [],
+    "description": "A wide oxidised-silver-tone cuff with a carved floral border.",
+    "details": ["Oxidised finish", "Open cuff, fits most wrists"]
+  }
+]

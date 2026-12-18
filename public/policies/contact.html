@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us — Jassera</title>
+<meta name="description" content="Jassera — handcrafted statement jewellery, traditional pieces with a modern touch, and easy everyday jewellery. Shipped across India.">
+<meta name="theme-color" content="#5B2C83">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="wrap"><article class="prose">
+<h1>Contact us</h1>
+<p id="contact-intro">The quickest way to reach us is WhatsApp.</p>
+<div class="panel" id="contact-box"></div>
+<script>
+J.config().then(c => {
+  document.getElementById("contact-box").innerHTML = `
+    <p><strong>WhatsApp:</strong> <a href="https://wa.me/${c.contact.whatsapp}">${J.esc(c.contact.phone)}</a></p>
+    <p><strong>Email:</strong> <a href="mailto:${c.contact.email}">${J.esc(c.contact.email)}</a></p>
+    <p><strong>Instagram:</strong> <a href="https://instagram.com/${c.contact.instagram}">@${J.esc(c.contact.instagram)}</a></p>
+    <p><strong>Hours:</strong> ${J.esc(c.contact.hours)}</p>
+    <p style="margin:0"><strong>Owner:</strong> ${J.esc(c.legalName)}</p>`;
+  document.getElementById("contact-intro").textContent = `The quickest way to reach us is WhatsApp. We reply from ${c.contact.hours}.`;
+});
+</script>
+</article></main>
+<div data-footer></div>
+</body>
+</html>

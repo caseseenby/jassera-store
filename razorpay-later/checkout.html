@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Jassera</title>
+<meta name="description" content="Jassera — handcrafted statement jewellery, traditional pieces with a modern touch, and waterproof anti-tarnish daily wear. Shipped across India.">
+<meta name="theme-color" content="#5B2C83">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="wrap">
+  <form class="layout-2" id="checkout" novalidate>
+    <section>
+      <h1>Checkout</h1>
+      <div class="panel">
+        <h2 style="font-size:var(--step-1)">Delivery details</h2>
+        <div class="form-grid">
+          <div class="full"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+          <div><label for="phone">Mobile number</label><input type="tel" id="phone" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="10 digits" required></div>
+          <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+          <div class="full"><label for="address1">House number, building and street</label><input type="text" id="address1" name="address1" autocomplete="address-line1" required></div>
+          <div class="full"><label for="address2">Area and landmark (optional)</label><input type="text" id="address2" name="address2" autocomplete="address-line2"></div>
+          <div><label for="pincode">Pincode</label><input type="text" id="pincode" name="pincode" autocomplete="postal-code" inputmode="numeric" maxlength="6" required>
+            <div id="pin-msg" class="muted" style="font-size:var(--step--1);margin-top:.3rem" aria-live="polite"></div></div>
+          <div><label for="city">City</label><input type="text" id="city" name="city" autocomplete="address-level2" required></div>
+          <div class="full"><label for="state">State</label><input type="text" id="state" name="state" autocomplete="address-level1" required></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:1rem">
+        <h2 style="font-size:var(--step-1)">Payment</h2>
+        <div class="pay-options" id="pay-options"></div>
+      </div>
+    </section>
+    <aside class="panel" style="margin-top:3.2rem">
+      <h2 style="font-size:var(--step-1)">Order summary</h2>
+      <div id="summary"></div>
+      <div id="form-error" class="notice error" role="alert" hidden style="margin:1rem 0"></div>
+      <button class="btn btn-block" id="pay-btn" type="submit" style="margin-top:1rem">Pay now</button>
+      <p class="muted" style="font-size:var(--step--1);margin-top:.75rem">Payments are processed securely by Razorpay. We never see your card details.</p>
+    </aside>
+  </form>
+</main>
+<div data-footer></div>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script src="/assets/js/checkout.js"></script>
+</body>
+</html>

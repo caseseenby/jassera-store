@@ -1,0 +1,143 @@
+[
+  {
+    "id": "golden-double-heart-studs",
+    "name": "Golden double heart cat eye studs",
+    "category": "daily",
+    "price": 79,
+    "mrp": 79,
+    "stock": 10,
+    "weightGrams": 10,
+    "images": [
+      "/assets/img/products/golden-double-heart-studs-1.webp"
+    ],
+    "description": "Gold-plated studs with two heart-shaped cat eye stones in a soft milky beige, framed by fine curved gold detailing. The glossy stones catch the light for a dreamy, feminine look. Made for daily wear, parties, dates, festive looks and gifting.",
+    "details": [
+      "Alloy, gold plated",
+      "Gold with milky beige cat eye stones",
+      "Double heart stud",
+      "Push-back closure",
+      "Lightweight",
+      "1 pair"
+    ],
+    "care": [
+      "Keep away from water, perfume and chemicals",
+      "Wipe with a soft dry cloth after use",
+      "Store in a dry pouch or box",
+      "Avoid moisture and direct sunlight"
+    ]
+  },
+  {
+    "id": "pink-tulip-pearl-studs",
+    "name": "Pink tulip pearl studs",
+    "category": "daily",
+    "price": 89,
+    "mrp": 89,
+    "stock": 10,
+    "weightGrams": 10,
+    "images": [
+      "/assets/img/products/pink-tulip-pearl-studs-1.webp",
+      "/assets/img/products/pink-tulip-pearl-studs-2.webp",
+      "/assets/img/products/pink-tulip-pearl-studs-3.webp"
+    ],
+    "description": "A soft pink enamel tulip with a green leaf, on a curved silver-tone stem that ends in a faux pearl. Sweet and feminine for daily wear, dates, brunch, dresses and pastel outfits.",
+    "details": [
+      "Alloy, silver plated with enamel",
+      "Pink and green with white faux pearl",
+      "Tulip flower with pearl",
+      "Push-back closure",
+      "Lightweight",
+      "1 pair"
+    ],
+    "care": [
+      "Keep away from water, perfume and chemicals",
+      "Wipe with a soft dry cloth after use",
+      "Store in a dry pouch or box",
+      "Avoid moisture and direct sunlight"
+    ]
+  },
+  {
+    "id": "yellow-seashell-pearl-studs",
+    "name": "Yellow seashell pearl studs",
+    "category": "daily",
+    "price": 99,
+    "mrp": 99,
+    "stock": 10,
+    "weightGrams": 10,
+    "images": [
+      "/assets/img/products/yellow-seashell-pearl-studs-1.webp",
+      "/assets/img/products/yellow-seashell-pearl-studs-2.webp"
+    ],
+    "description": "Fan-shaped seashell studs in bright yellow enamel, with a faux pearl at the centre. A fresh, beachy pair for summer, holidays and everyday outfits. Wear them with dresses, casual looks and indo-western outfits.",
+    "details": [
+      "Alloy with enamel coating",
+      "Yellow with white faux pearl",
+      "Scallop shell stud",
+      "Push-back closure",
+      "Lightweight",
+      "1 pair"
+    ],
+    "care": [
+      "Keep away from water, perfume and chemicals",
+      "Wipe with a soft dry cloth after use",
+      "Store in a dry pouch or box",
+      "Avoid moisture and direct sunlight"
+    ]
+  },
+  {
+    "id": "oxidised-ghungroo-jhumka",
+    "name": "Oxidised silver jhumka with ghungroo drops",
+    "category": "statement",
+    "price": 165,
+    "mrp": 165,
+    "stock": 10,
+    "weightGrams": 30,
+    "images": [
+      "/assets/img/products/oxidised-ghungroo-jhumka-1.webp",
+      "/assets/img/products/oxidised-ghungroo-jhumka-2.webp",
+      "/assets/img/products/oxidised-ghungroo-jhumka-3.webp"
+    ],
+    "description": "Bell-shaped jhumkas in an antique oxidised silver finish, with a mandala stud on top and layers of tiny ghungroo bells that move and chime as you walk. The dome is covered in fine dotted, floral and temple motifs. Wear them with sarees, lehengas, kurtis, anarkalis and indo-western outfits.",
+    "styling": "Pair with a cotton or silk saree, a kurti and dupatta, or a lehenga choli. Tie your hair in a bun or braid to let the jhumkas show.",
+    "details": [
+      "Alloy with oxidised silver plating",
+      "Antique silver / oxidised grey",
+      "Mandala stud with ghungroo bell drops",
+      "Push-back closure",
+      "Length about 6–7 cm",
+      "1 pair"
+    ],
+    "care": [
+      "Keep away from water, perfume and chemicals",
+      "Wipe with a soft dry cloth after use",
+      "Store in an airtight pouch or box to keep the oxidised finish"
+    ]
+  },
+  {
+    "id": "kundan-dome-jhumka-green",
+    "name": "Kundan dome jhumka, emerald and pearl",
+    "category": "traditional",
+    "price": 599,
+    "mrp": 599,
+    "stock": 10,
+    "weightGrams": 40,
+    "images": [
+      "/assets/img/products/kundan-dome-jhumka-green-1.webp",
+      "/assets/img/products/kundan-dome-jhumka-green-2.webp",
+      "/assets/img/products/kundan-dome-jhumka-green-3.webp"
+    ],
+    "description": "Gold-plated jhumkas with a dome of square uncut kundan stones set in a grid. A round kundan stud and an emerald-green bead sit on top, and layers of green beads and pearl drops finish the look. Made for sarees, lehengas and ethnic wear at weddings, festivals and celebrations. Light enough to wear all day.",
+    "details": [
+      "Alloy, gold plated",
+      "Kundan stones, green beads, faux pearls",
+      "Dome jhumka with layered bead drops",
+      "Push-back closure",
+      "1 pair"
+    ],
+    "care": [
+      "Keep away from water, perfume and chemicals",
+      "Wipe gently with a soft dry cloth after use",
+      "Store in a dry, airtight pouch or box",
+      "Avoid direct sunlight and moisture"
+    ]
+  }
+]

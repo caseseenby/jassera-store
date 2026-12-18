@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orders — Jassera admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+<style>
+  .orders { display: grid; gap: .75rem; }
+  .order { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 1rem; }
+  .order header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .st { font-size: var(--step--1); font-weight: 600; padding: .15rem .6rem; border-radius: 1rem; background: var(--peacock-tint); color: var(--peacock); }
+  .st.pending { background: #EEE; color: var(--kohl-soft); }
+  .st.cancelled, .st.refunded { background: #F6E3E2; color: var(--danger); }
+  .order .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+  .order .actions .btn { min-height: 40px; padding: .55rem .9rem; font-size: var(--step--1); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1.25rem; }
+  .stats div { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-s); padding: .9rem; }
+  .stats strong { display: block; font-size: var(--step-2); font-family: var(--font-display); font-weight: 400; }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><span class="logo">Jassera</span><span class="muted">Orders</span></div></header>
+<main class="wrap section">
+  <form id="login" class="panel" style="max-width:420px">
+    <label for="pw">Admin password</label>
+    <input type="text" id="pw" autocomplete="current-password" style="-webkit-text-security:disc">
+    <button class="btn btn-block" style="margin-top:1rem">Show orders</button>
+    <p id="login-err" class="field-error" role="alert"></p>
+  </form>
+  <div id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="filters" id="filters"></div>
+    <div class="orders" id="orders"></div>
+  </div>
+</main>
+<script>
+(() => {
+  let pw = sessionStorage.getItem("jassera_admin") || "";
+  let all = [], filter = "open";
+  const api = (opts = {}) => fetch("/api/admin/orders", { ...opts, headers: { authorization: "Bearer " + pw, "content-type": "application/json" } });
+  const FILTERS = { open: "To ship", shipped: "Shipped", all: "All", pending: "Unpaid" };
+
+  async function load() {
+    const res = await api();
+    if (res.status === 401) { sessionStorage.removeItem("jassera_admin"); document.getElementById("login").hidden = false; document.getElementById("app").hidden = true; document.getElementById("login-err").textContent = pw ? "Wrong password." : ""; return; }
+    all = await res.json();
+    sessionStorage.setItem("jassera_admin", pw);
+    document.getElementById("login").hidden = true; document.getElementById("app").hidden = false;
+    render();
+  }
+
+  function render() {
+    const real = all.filter(o => o.status !== "pending" && o.status !== "cancelled");
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById("stats").innerHTML = `
+      <div><span class="muted">To ship</span><strong>${all.filter(o => ["paid", "confirmed"].includes(o.status)).length}</strong></div>
+      <div><span class="muted">Today</span><strong>${J.rupees(real.filter(o => o.created_at.startsWith(today)).reduce((s, o) => s + o.total, 0))}</strong></div>
+      <div><span class="muted">Shown total</span><strong>${J.rupees(real.reduce((s, o) => s + o.total, 0))}</strong></div>`;
+    document.getElementById("filters").innerHTML = Object.entries(FILTERS).map(([k, n]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filter}">${n}</button>`).join("");
+    const shown = all.filter(o => filter === "all" || (filter === "open" ? ["paid", "confirmed"].includes(o.status) : o.status === filter));
+    document.getElementById("orders").innerHTML = shown.length ? shown.map(o => {
+      const c = o.customer;
+      return `<article class="order">
+        <header><strong>${o.id}</strong><span class="st ${o.status}">${o.status}${o.payment_method === "cod" ? " · COD" : ""}</span></header>
+        <p class="muted" style="margin:.25rem 0">${new Date(o.created_at).toLocaleString("en-IN")} · ${J.rupees(o.total)}</p>
+        <p style="margin:.5rem 0">${o.items.map(i => `${J.esc(i.name)} × ${i.qty}`).join(", ")}</p>
+        <p style="margin:.5rem 0;font-size:var(--step--1)">${J.esc(c.name)} · <a href="tel:${c.phone}">${c.phone}</a> · ${J.esc(c.email)}<br>${J.esc(c.address1)} ${J.esc(c.address2 || "")}, ${J.esc(c.city)}, ${J.esc(c.state)} ${c.pincode}</p>
+        ${o.shipment_id ? `<p class="hint">In Shiprocket (shipment ${o.shipment_id}${o.awb ? ", AWB " + o.awb : ""})</p>` : ""}
+        ${o.ship_error ? `<p class="field-error">Shiprocket: ${J.esc(o.ship_error)}</p>` : ""}
+        <div class="actions">
+          ${["paid", "confirmed"].includes(o.status) && !o.shipment_id ? `<button class="btn" data-a="retry-ship" data-id="${o.id}">Send to Shiprocket</button>` : ""}
+          ${["paid", "confirmed"].includes(o.status) ? `<button class="btn btn-ghost" data-a="shipped" data-id="${o.id}">Mark shipped</button>` : ""}
+          ${o.status === "shipped" ? `<button class="btn btn-ghost" data-a="delivered" data-id="${o.id}">Mark delivered</button>` : ""}
+          ${["pending", "confirmed"].includes(o.status) ? `<button class="btn btn-ghost" data-a="cancelled" data-id="${o.id}">Cancel</button>` : ""}
+          <a class="btn btn-ghost" href="https://wa.me/91${c.phone}" rel="noopener">WhatsApp customer</a>
+        </div></article>`;
+    }).join("") : `<p class="muted">No orders here yet.</p>`;
+  }
+
+  document.getElementById("login").addEventListener("submit", e => { e.preventDefault(); pw = document.getElementById("pw").value; load(); });
+  document.getElementById("filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
+  document.getElementById("orders").addEventListener("click", async e => {
+    const b = e.target.closest("[data-a]"); if (!b) return;
+    b.disabled = true;
+    const a = b.dataset.a;
+    const res = await api({ method: "POST", body: JSON.stringify(a === "retry-ship" ? { id: b.dataset.id, action: a } : { id: b.dataset.id, action: "set-status", status: a }) });
+    if (!res.ok) J.toast((await res.json()).error || "That didn't work."); else J.toast("Updated");
+    load();
+  });
+  if (pw) load();
+})();
+</script>
+</body>
+</html>

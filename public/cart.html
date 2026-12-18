@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart — Jassera</title>
+<meta name="description" content="Jassera — handcrafted statement jewellery, traditional pieces with a modern touch, and easy everyday jewellery. Shipped across India.">
+<meta name="theme-color" content="#5B2C83">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/app.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="wrap"><div id="cart"></div></main>
+<div data-footer></div>
+<script>
+(async () => {
+  const cfg = await J.config();
+  const root = document.getElementById("cart");
+  async function render() {
+    const lines = await J.cartLines();
+    if (!lines.length) {
+      root.innerHTML = `<div class="empty"><h1>Your cart is empty</h1><p class="muted">Find something you'll wear every day.</p><a class="btn" href="/shop.html">Browse the shop</a></div>`;
+      return;
+    }
+    const t = J.totals(lines, cfg);
+    const gap = cfg.shipping.freeAbove - t.subtotal;
+    root.innerHTML = `<div class="layout-2">
+      <section><h1>Your cart</h1><div class="panel">${lines.map(l => `
+        <div class="line-item">
+          <a href="/product.html?id=${l.id}">${J.archHTML(l.product)}</a>
+          <div><h3>${J.esc(l.product.name)}</h3><div class="muted">${J.rupees(l.product.price)}</div>
+            <div style="display:flex;gap:1rem;align-items:center;margin-top:.4rem">
+              <div class="qty"><button data-id="${l.id}" data-d="-1" aria-label="Decrease">−</button><input value="${l.qty}" readonly aria-label="Quantity"><button data-id="${l.id}" data-d="1" aria-label="Increase">+</button></div>
+              <button class="link-btn" data-remove="${l.id}">Remove</button></div></div>
+          <strong>${J.rupees(l.product.price * l.qty)}</strong>
+        </div>`).join("")}</div></section>
+      <aside class="panel" style="margin-top:3.2rem">
+        <table class="totals"><tr><td>Subtotal</td><td>${J.rupees(t.subtotal)}</td></tr>
+          <tr><td>Shipping</td><td>${t.shipping ? J.rupees(t.shipping) : "Free"}</td></tr>
+          <tr class="total"><td>Total</td><td>${J.rupees(t.total)}</td></tr></table>
+        ${gap > 0 ? `<p class="hint">Add ${J.rupees(gap)} more for free shipping.</p>` : `<p class="hint">You've got free shipping.</p>`}
+        <a class="btn btn-block" href="${J.whatsappOrderLink(lines, cfg)}" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <p class="muted" style="font-size:var(--step--1);margin-top:.75rem">Your order opens as a WhatsApp message. Add your name and address, send it, and we'll confirm the total and share UPI details.</p>
+      </aside></div>`;
+  }
+  root.addEventListener("click", e => {
+    const d = e.target.closest("[data-d]");
+    if (d) { const cur = J.readCart().find(i => i.id === d.dataset.id); J.setQty(d.dataset.id, cur.qty + Number(d.dataset.d)); render(); }
+    const r = e.target.closest("[data-remove]");
+    if (r) { J.setQty(r.dataset.remove, 0); render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
