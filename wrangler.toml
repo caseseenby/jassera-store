@@ -6,9 +6,10 @@ compatibility_date = "2026-11-01"
 directory = "./public"
 binding = "ASSETS"
 
-# Admin page storage (optional). The shop works without it, reading public/data/*.json.
-# To switch the admin page on: create a KV namespace in Cloudflare (Storage & Databases > KV),
-# uncomment the three lines below with its id, and add the ADMIN_PASSWORD secret.
-# [[kv_namespaces]]
-# binding = "STORE"
-# id = "PASTE_KV_ID_HERE"
+# Admin page storage: products, settings and photos saved from /admin.
+# No id: wrangler creates the KV namespace automatically on first deploy.
+[[kv_namespaces]]
+binding = "STORE"
+
+# Secret (Cloudflare > Workers & Pages > jassera-store > Settings > Variables and Secrets):
+#   ADMIN_PASSWORD  - the password she uses on /admin (at least 8 characters)
