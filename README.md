@@ -30,7 +30,7 @@ From then on, every push to the repo goes live automatically in about a minute.
 2. In `wrangler.toml`, uncomment the `[[kv_namespaces]]` lines and paste the ID.
 3. Cloudflare → Workers & Pages → **jassera-store** → Settings → Variables and Secrets → add Secret `ADMIN_PASSWORD`.
 
-Note: once the admin page has saved anything, the shop reads products from it, and edits to `public/data/*.json` no longer show. Use one or the other.
+Once the admin page has saved anything, its products and settings win. New products added to `public/data/products.json` in the code still appear, and products deleted in the admin page stay deleted. Settings changes must be made in the admin page.
 
 ---
 

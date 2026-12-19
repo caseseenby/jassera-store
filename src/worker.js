@@ -37,13 +37,21 @@ function json(data, status = 200, headers = {}) {
 }
 
 async function loadCatalog(request, env) {
-  const saved = env.STORE ? await env.STORE.get("catalog", "json") : null;
-  if (saved) return saved;
-  // First run: start from the files shipped with the site.
   const origin = new URL(request.url).origin;
   const get = p => env.ASSETS.fetch(new Request(origin + p)).then(r => r.json());
-  const [products, config] = await Promise.all([get("/data/products.json"), get("/data/config.json")]);
-  return { products, config, updatedAt: null };
+  const saved = env.STORE ? await env.STORE.get("catalog", "json") : null;
+  if (!saved) {
+    // First run: start from the files shipped with the site.
+    const [products, config] = await Promise.all([get("/data/products.json"), get("/data/config.json")]);
+    return { products, config, deleted: [], updatedAt: null };
+  }
+  // Products added to /data/products.json in the code (e.g. by a developer) still appear
+  // after the owner starts using /admin. Her edits win for existing products, and anything
+  // she deleted stays deleted.
+  const shipped = await get("/data/products.json").catch(() => []);
+  const known = new Set([...saved.products.map(p => p.id), ...(saved.deleted || [])]);
+  const added = shipped.filter(p => !known.has(p.id));
+  return { ...saved, deleted: saved.deleted || [], products: [...added, ...saved.products] };
 }
 
 async function publicCatalog(request, env) {
@@ -126,7 +134,10 @@ async function admin(request, env, route) {
     const body = await request.json().catch(() => null);
     const checked = validateCatalog(body);
     if (checked.error) return json({ error: checked.error }, 400);
-    const data = { ...checked.catalog, updatedAt: new Date().toISOString() };
+    const current = await loadCatalog(request, env);
+    const keep = new Set(checked.catalog.products.map(p => p.id));
+    const deleted = [...new Set([...(current.deleted || []), ...current.products.map(p => p.id).filter(id => !keep.has(id))])];
+    const data = { ...checked.catalog, deleted, updatedAt: new Date().toISOString() };
     await env.STORE.put("catalog", JSON.stringify(data));
     return json({ ok: true, updatedAt: data.updatedAt });
   }
